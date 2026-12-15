@@ -1,0 +1,439 @@
+### usage
+=== no arguments
+Usage: gantry PORT [SDOPERATION...] [KERNEL] [OPTION...]
+exit 1
+### args
+=== no port
+gantry: No serial port given
+gantry: Run gantry without arguments to see the options
+exit 1
+=== nothing to do
+gantry: Nothing to do: give a kernel, an SD card operation, --baudscan, --monitor or --reset
+gantry: Run gantry without arguments to see the options
+exit 1
+=== too many parameters
+gantry: Unexpected argument: "good.hex" (only one kernel; put a path with spaces in quotes)
+gantry: Run gantry without arguments to see the options
+exit 1
+=== invalid parameter
+gantry: Invalid argument: "-x" (options start with "--")
+gantry: Run gantry without arguments to see the options
+exit 1
+=== flag with a value
+gantry: --force takes no value
+exit 1
+=== number missing
+gantry: --bootbaud needs a value (--bootbaud:VALUE)
+exit 1
+=== number not a number
+gantry: Invalid value for --xferbaud: "abc" (1 to 4000000)
+exit 1
+=== number empty
+gantry: Invalid value for --xferbaud: "" (1 to 4000000)
+exit 1
+=== number 0
+gantry: Invalid value for --xferbaud: "0" (1 to 4000000)
+exit 1
+=== xferbaud: slower than --bootbaud, warning
+gantry: Warning: after --xferbaud 57600, the next gantry may need --reset (not with a speed above 144000)
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== xferbaud: 1.25 times --bootbaud, warning
+gantry: Warning: after --xferbaud 144000, the next gantry may need --reset (not with a speed above 144000)
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== xferbaud: other --bootbaud, warning
+gantry: Warning: after --xferbaud 12000, the next gantry may need --reset (not with a speed above 12000)
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== monitor 0
+gantry: Invalid value for --monitor: "0" (1 to 4294967295)
+gantry: To monitor until Ctrl+C, give --monitor without a number
+exit 1
+=== monitor over the limit
+gantry: Invalid value for --monitor: "4294967296" (1 to 4294967295)
+gantry: To monitor until Ctrl+C, give --monitor without a number
+exit 1
+=== reset: invalid value
+gantry: Invalid value for --reset: "200" (dtr or rts)
+exit 1
+=== reset: empty value
+gantry: Invalid value for --reset: "" (dtr or rts)
+exit 1
+=== reset: dtr
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== reset: rts
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== reset: upper case, without a kernel
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+### baudscan
+=== baudscan: with a kernel
+gantry: --baudscan cannot be used with a kernel
+exit 1
+=== baudscan: with an SD card operation
+gantry: --baudscan cannot be used with SD card operations
+exit 1
+=== baudscan: with --monitor
+gantry: --baudscan cannot be used with --monitor
+exit 1
+=== baudscan: with --xferbaud
+gantry: --baudscan cannot be used with --xferbaud
+exit 1
+=== baudscan: with a value
+gantry: --baudscan takes no value
+exit 1
+=== baudscan: --bootbaud too fast
+gantry: --bootbaud 2400000 is too fast for --baudscan, which tries speeds up to 3000000
+exit 1
+=== baudscan: port
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+### removed
+=== removed: --baud:115200
+gantry: Unknown option: --baud:115200
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --xfer:921600
+gantry: Unknown option: --xfer:921600
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --flashbaud:921600
+gantry: Unknown option: --flashbaud:921600
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --userbaud:115200
+gantry: Unknown option: --userbaud:115200
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --appbaud:115200
+gantry: Unknown option: --appbaud:115200
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --godelay:100
+gantry: Unknown option: --godelay:100
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --rebootdelay:100
+gantry: Unknown option: --rebootdelay:100
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --packetsize:64
+gantry: Unknown option: --packetsize:64
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --watch
+gantry: Unknown option: --watch
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --nocheck
+gantry: Unknown option: --nocheck
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --log:x.log
+gantry: Unknown option: --log:x.log
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --reboot
+gantry: Unknown option: --reboot
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --reboot:REBOOT
+gantry: Unknown option: --reboot:REBOOT
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --sdreboot
+gantry: Unknown option: --sdreboot
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --before:reset
+gantry: Unknown option: --before:reset
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --before:reboot
+gantry: Unknown option: --before:reboot
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --after:reset
+gantry: Unknown option: --after:reset
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --after:reboot
+gantry: Unknown option: --after:reboot
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: --help
+gantry: Unknown option: --help
+gantry: Run gantry without arguments to see the options
+exit 1
+=== removed: -h
+gantry: Invalid argument: "-h" (options start with "--")
+gantry: Run gantry without arguments to see the options
+exit 1
+### hex
+=== hex: missing
+gantry: Cannot open none.hex: No such file or directory
+exit 1
+=== hex: empty
+gantry: empty.hex: no Intel HEX records
+exit 1
+=== hex: checksum
+gantry: checksum.hex:2: checksum mismatch
+exit 1
+=== hex: digit
+gantry: digit.hex:2: invalid hex digit
+exit 1
+=== hex: too short
+gantry: short.hex:2: record too short
+exit 1
+=== hex: length field
+gantry: length.hex:2: length field does not match the record
+exit 1
+=== hex: unknown type
+gantry: type.hex:3: unknown record type
+exit 1
+=== hex: length of the type
+gantry: typelength.hex:1: wrong length for the record type
+exit 1
+=== hex: record after EOF
+gantry: aftereof.hex:4: record after the end-of-file record
+exit 1
+=== hex: no EOF
+gantry: noeof.hex: no end-of-file record (is the file complete?)
+exit 1
+=== hex: no data
+gantry: nodata.hex: no data records
+exit 1
+=== hex: start outside the data
+gantry: entry.hex: start address 0x90000 is outside the data
+exit 1
+### img
+=== img: missing
+gantry: Cannot open img/kernel.img: No such file or directory
+exit 1
+=== img: empty
+gantry: empty/kernel7.img: empty file
+exit 1
+=== img: gzip
+gantry: gzip/kernel8.img: compressed with gzip; send the uncompressed image or an Intel HEX file
+exit 1
+=== img: gzip, two bytes
+gantry: gzip/kernel7.img: compressed with gzip; send the uncompressed image or an Intel HEX file
+exit 1
+=== img: not a kernel name
+gantry: img/app.img: the load address is not known for an image with this name
+gantry: Use an Intel HEX file, or one of these names: kernel.img, kernel7.img, kernel8-32.img, kernel7l.img, kernel8.img, kernel8-rpi4.img, kernel_2712.img
+exit 1
+=== img: with SD card operations
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+### sd
+=== sd: with a hex file
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== sd: --sdget without a value
+gantry: --sdget needs a value (--sdget:REMOTE[=LOCAL])
+exit 1
+=== sd: --sdget of a folder without LOCAL
+gantry: --sdget needs a path on this PC (--sdget:REMOTE=LOCAL)
+exit 1
+=== sd: --sdput without =
+gantry: --sdput needs a value (--sdput:LOCAL=REMOTE)
+exit 1
+=== sd: --sdmv without =
+gantry: --sdmv needs a value (--sdmv:OLD=NEW)
+exit 1
+=== sd: path too long
+gantry: --sdget: the path on the SD card is longer than 255 characters
+exit 1
+=== sd: put ends with a separator
+gantry: --sdput: the path on the SD card must end with a file name: /gst/
+exit 1
+=== sd: put with dot in the path
+gantry: --sdput: "." and ".." are not allowed in the path on the SD card: /gst/../t.txt
+exit 1
+=== sd: put to the name of the temporary file
+gantry: --sdput: the name GANTRY.TMP is reserved for the bootloader: /gst/gantry.tmp
+exit 1
+=== sd: put, name ends with a dot
+gantry: --sdput: a name on the SD card cannot end with "." or a space: "/kernel8.img."
+exit 1
+=== sd: put, name ends with a space
+gantry: --sdput: a name on the SD card cannot end with "." or a space: "/kernel8.img "
+exit 1
+=== sd: put, folder name ends with a dot
+gantry: --sdput: a name on the SD card cannot end with "." or a space: "/gst./t.txt"
+exit 1
+=== sd: put, short name of a kernel
+gantry: Not writing /KERNEL~1.IMG: Gantry has no bootloader with this name
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: put, short name with a hash
+gantry: Not writing /ke1a2b~1.img: Gantry has no bootloader with this name
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: delete, name ends with a dot
+gantry: --sddel: a name on the SD card cannot end with "." or a space: "/kernel8.img."
+exit 1
+=== sd: delete, name ends with a space and a separator
+gantry: --sddel: a name on the SD card cannot end with "." or a space: "/kernel8.img "
+exit 1
+=== sd: delete with dots in the path
+gantry: --sddel: "." and ".." are not allowed in the path on the SD card: /gst/../kernel8.img
+exit 1
+=== sd: rename, old name ends with a dot
+gantry: --sdmv: a name on the SD card cannot end with "." or a space: "/config.txt."
+exit 1
+=== sd: rename, new name ends with a dot
+gantry: --sdmv: a name on the SD card cannot end with "." or a space: "/config.txt."
+exit 1
+=== sd: make folder, name ends with a dot
+gantry: --sdmkdir: a name on the SD card cannot end with "." or a space: "/gst."
+exit 1
+=== sd: put a missing file
+gantry: Cannot open none.bin: No such file or directory
+exit 1
+=== sd: kernel, not a bootloader
+gantry: Not writing /kernel7.img: t.txt is not the Gantry bootloader
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, other variant
+gantry: Not writing /kernel7.img: fake8.img is the Gantry bootloader kernel8.img, not kernel7.img
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, unknown variant
+gantry: Not writing /kernel8.img: other.img is the Gantry bootloader for another Pi, not kernel8.img
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, no variant mark
+gantry: Not writing /kernel8.img: old.img does not say which Pi it is for
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, unknown name
+gantry: Not writing /kernel9.img: Gantry has no bootloader with this name
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, name without a bootloader
+gantry: Not writing /kernel7l.img: Gantry has no bootloader with this name
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: kernel, kernel8-32.img
+gantry: Not writing /kernel8-32.img: Gantry has no bootloader with this name
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: folder with dot in the path
+gantry: --sdput: "." and ".." are not allowed in the path on the SD card: /gst/../tree
+exit 1
+=== sd: folder with a root kernel, not a bootloader
+gantry: Not writing /kernel7.img: ktree/kernel7.img is not the Gantry bootloader
+gantry: --force writes it anyway, but the Pi may then not start the bootloader
+exit 1
+=== sd: --sdsync without =
+gantry: --sdsync needs a value (--sdsync:LOCAL=REMOTE)
+exit 1
+=== sd: sync a file
+gantry: --sdsync: t.txt is not a folder on this PC (use --sdput for a file)
+exit 1
+=== sd: sync the root
+gantry: --sdsync: not allowed for the root folder, where it could delete the boot files (use --sdput)
+exit 1
+=== sd: sync the root with --force
+gantry: --sdsync: not allowed for the root folder, where it could delete the boot files (use --sdput)
+exit 1
+=== sd: sync with dot in the path
+gantry: --sdsync: "." and ".." are not allowed in the path on the SD card: /gst/../tree
+exit 1
+=== sd: sync a folder with the name of the temporary file
+gantry: --sdsync: the name GANTRY.TMP is reserved for the bootloader: /gst/GANTRY.TMP
+exit 1
+### pass
+=== pass: hex
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: img in a folder
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: img, upper case name
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: img, kernel8-32.img
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: img, first byte of gzip only
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: hex and options in other case
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: xferbaud just above 1.25 times
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: xferbaud same as --bootbaud
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: --reset
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: --reset only
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: --reset and --monitor
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: sd operations
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: sd operations and --monitor
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: baudscan and --reset
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: folder names that end with a separator
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: kernel, right variant
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: kernel with --force
+gantry: Warning: writing /kernel7.img (--force), although t.txt is not the Gantry bootloader
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: folder
+gantry: Warning: skipping tree/zero.txt (empty files cannot be written)
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1
+=== pass: sync
+gantry: Warning: skipping tree/zero.txt (empty files cannot be written)
+gantry: Cannot open no-port
+gantry: (ports on this PC)
+exit 1

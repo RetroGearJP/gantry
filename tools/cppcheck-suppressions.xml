@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  cppcheck-suppressions.xml - The findings of cppcheck that tools/cppcheck.sh does not show, and the reasons
+
+  Each one is limited to a kind of finding (id), a file and a name (symbolName), with the reason in a comment above it.
+  A new finding about another name in the same file is still shown.
+
+  Copyright (c) 2026 the Gantry authors
+  SPDX-License-Identifier: MIT
+-->
+<suppressions>
+	<!-- pBuffer of mbox_call: the GPU writes its answer into this buffer, and the caller reads it. Only
+	     because this function does not write to it itself, making it const would give the wrong meaning -->
+	<suppress>
+		<id>constParameterPointer</id>
+		<fileName>src/bootloader/mbox.c</fileName>
+		<symbolName>pBuffer</symbolName>
+	</suppress>
+
+	<!-- pSerial of serial_*: the structure only holds the handle of the OS, and what an operation changes is the state
+	     of the port. The declarations in sys.h are the same for Windows and POSIX, and operations that change the port
+	     do not take a const pointer -->
+	<suppress>
+		<id>constParameterPointer</id>
+		<fileName>src/controller/sys_win32.c</fileName>
+		<symbolName>pSerial</symbolName>
+	</suppress>
+	<suppress>
+		<id>constParameterPointer</id>
+		<fileName>src/controller/sys_posix.c</fileName>
+		<symbolName>pSerial</symbolName>
+	</suppress>
+</suppressions>

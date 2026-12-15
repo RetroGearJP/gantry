@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 100" width="684" height="200">
+  <title>Gantry</title>
+  <style>
+    .ink { stroke: #24324f; } .body { fill: #f26b1d; } .flame { fill: #ffb627; } .window { fill: #24324f; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #e6ebf5; } .window { fill: #e6ebf5; } }
+  </style>
+  <g transform="translate(6 6) scale(1.375)">
+  <g class="ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 56V9M21 56V9" stroke-width="3"/>
+    <path d="M10 56L21 48L10 40L21 32L10 24L21 16L10 9" stroke-width="1.8"/>
+    <path d="M7 9H24" stroke-width="3.2"/>
+    <path d="M21 20H31M21 36H31" stroke-width="3"/>
+    <path d="M5 59H59" stroke-width="3.6"/>
+  </g>
+  <path class="flame" d="M38.5 48.5H45.5L42 56Z"/>
+  <path class="body" d="M42 7C47.5 12.5 49 19 49 25V46H35V25C35 19 36.5 12.5 42 7ZM35 36.5L30 47.5H35ZM49 36.5L54 47.5H49Z"/>
+  <circle class="window" cx="42" cy="24" r="3.2"/>
+  </g>
+  <g transform="translate(108 2)">
+  <g class="ink" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37.56 22.44A22 22 0 1 0 44 38H27"/>
+    <g transform="translate(16 0)">
+    <circle cx="54" cy="46" r="14"/><path d="M68 32V60"/>
+    <path d="M80 60V32M80 46A14 14 0 0 1 108 46V60"/>
+    <path d="M124 20V52A8 8 0 0 0 132 60H136M118 32H134"/>
+    <path d="M146 60V32M146 46A14 14 0 0 1 160 32H166"/>
+    <path d="M176 32V46A14 14 0 0 0 204 46M204 32V64A12 12 0 0 1 192 76H185"/>
+    </g>
+  </g>
+  </g>
+</svg>

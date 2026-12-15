@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  cppcheck-arm32.xml - The sizes of the types for cppcheck (as in arm-none-eabi-gcc; used by tools/cppcheck.sh)
+
+  The arm64 definition that comes with cppcheck has long and size_t as 4 bytes, which is not what GCC for aarch64
+  (LP64) has, so both files were written from __SIZEOF_*__ and __CHAR_UNSIGNED__ of GCC.
+
+  Copyright (c) 2026 the Gantry authors
+  SPDX-License-Identifier: MIT
+-->
+<platform>
+	<char_bit>8</char_bit>
+	<default-sign>unsigned</default-sign>
+	<sizeof>
+		<bool>1</bool>
+		<short>2</short>
+		<int>4</int>
+		<long>4</long>
+		<long-long>8</long-long>
+		<float>4</float>
+		<double>8</double>
+		<long-double>8</long-double>
+		<pointer>4</pointer>
+		<size_t>4</size_t>
+		<wchar_t>4</wchar_t>
+	</sizeof>
+</platform>

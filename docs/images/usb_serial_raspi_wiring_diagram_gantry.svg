@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="530" viewBox="0 0 680 530" role="img">
+<title>Connection diagram for Gantry</title>
+<desc>TXD, RXD and GND of the USB-to-serial adapter connect directly to GPIO15, GPIO14 and GND on the Raspberry Pi. DTR connects to RUN in a straight line through a diode placed midway between them, with the cathode (K) toward DTR and the anode (A) toward RUN. 3V3 and +5V are NC (not connected).</desc>
+<style>
+  text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #1a1a1a; }
+  .th { font-size: 14px; font-weight: 500; }
+  .t { font-size: 14px; }
+  .ts { font-size: 12px; }
+  .box { fill: #f5f5f5; stroke: #888888; stroke-width: 0.5; }
+  .wire { fill: none; stroke: #1a1a1a; stroke-width: 1.5; }
+  .dot { fill: #1a1a1a; }
+</style>
+<rect x="0" y="0" width="680" height="530" fill="#ffffff"/>
+<text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central" style="font-size:18px">Connection diagram for Gantry</text>
+<rect x="40" y="80" width="220" height="340" rx="8" class="box"/>
+<text class="th" x="150" y="108" text-anchor="middle" dominant-baseline="central" style="font-size:18px">USB-to-serial adapter</text>
+<text class="t" x="244" y="150" text-anchor="end" dominant-baseline="central">TXD</text>
+<text class="t" x="244" y="200" text-anchor="end" dominant-baseline="central">RXD</text>
+<text class="t" x="244" y="250" text-anchor="end" dominant-baseline="central">GND</text>
+<text class="t" x="244" y="300" text-anchor="end" dominant-baseline="central">DTR</text>
+<text class="t" x="244" y="350" text-anchor="end" dominant-baseline="central">3V3</text>
+<text class="t" x="244" y="400" text-anchor="end" dominant-baseline="central">+5V</text>
+<rect x="420" y="80" width="220" height="240" rx="8" class="box"/>
+<text class="th" x="530" y="108" text-anchor="middle" dominant-baseline="central" style="font-size:18px">Raspberry Pi</text>
+<text class="t" x="436" y="150" dominant-baseline="central">GPIO15 (Pin 10)</text>
+<text class="t" x="436" y="200" dominant-baseline="central">GPIO14 (Pin 8)</text>
+<text class="t" x="436" y="250" dominant-baseline="central">GND (Pin 6)</text>
+<text class="t" x="436" y="300" dominant-baseline="central">RUN</text>
+<path class="wire" d="M260 150 H420"/>
+<path class="wire" d="M260 200 H420"/>
+<path class="wire" d="M260 250 H420"/>
+<path class="wire" d="M260 300 H334"/>
+<path class="wire" d="M346 300 H420"/>
+<polygon points="334,300 346,293 346,307" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="334" y1="293" x2="334" y2="307" stroke="#1a1a1a" stroke-width="1.5"/>
+<text class="ts" x="320" y="284" text-anchor="middle" dominant-baseline="central">K</text>
+<text class="ts" x="360" y="284" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="dot" cx="260" cy="150" r="3"/>
+<circle class="dot" cx="260" cy="200" r="3"/>
+<circle class="dot" cx="260" cy="250" r="3"/>
+<circle class="dot" cx="260" cy="300" r="3"/>
+<circle class="dot" cx="420" cy="150" r="3"/>
+<circle class="dot" cx="420" cy="200" r="3"/>
+<circle class="dot" cx="420" cy="250" r="3"/>
+<circle class="dot" cx="420" cy="300" r="3"/>
+<path class="wire" d="M272 344 L284 356 M284 344 L272 356"/>
+<text class="ts" x="294" y="350" dominant-baseline="central">NC</text>
+<path class="wire" d="M272 394 L284 406 M284 394 L272 406"/>
+<text class="ts" x="294" y="400" dominant-baseline="central">NC</text>
+<text class="ts" x="56" y="460" dominant-baseline="central">Use a USB-to-serial adapter with 3.3 V logic levels.</text>
+<text class="ts" x="56" y="484" dominant-baseline="central">Diode (1N4148 or BAT43): cathode (K) toward DTR, anode (A) toward RUN.</text>
+<text class="ts" x="56" y="508" dominant-baseline="central">The DTR reset connection is optional, but strongly recommended.</text></svg>

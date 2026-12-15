@@ -1,0 +1,27 @@
+#
+# .editorconfig - Makes editors show an indent tab as 4 columns, and keeps the line ends and the character code the same
+#
+# Copyright (c) 2026 the Gantry authors
+# SPDX-License-Identifier: MIT
+#
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+indent_size = 4
+tab_width = 4
+
+[*.{py,ps1}]
+indent_style = space
+
+[*.md]
+indent_style = space
+trim_trailing_whitespace = false
+
+[*.hex]
+end_of_line = unset
+insert_final_newline = unset

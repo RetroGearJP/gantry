@@ -1,0 +1,265 @@
+### base
+=== info
+Bootloader vX (protocol 1) at 115200 baud
+Raspberry Pi (board)
+SD card: FATn, cluster N, N MB free of N MB
+exit 0
+=== mkdir
+Bootloader vX (protocol 1) at 115200 baud
+Created   /gst/
+exit 0
+=== put: new files
+Bootloader vX (protocol 1) at 115200 baud
+Writing /gst/a.bin (do not power off) ... 
+Created   /gst/a.bin (70000 bytes)
+Writing /gst/t.txt (do not power off) ... 
+Created   /gst/t.txt (20 bytes)
+exit 0
+### put
+=== put: overwrite after --sdget
+Bootloader vX (protocol 1) at 115200 baud
+Reading /gst/a.bin ... 
+Read      /gst/a.bin (70000 bytes)
+Writing /gst/a.bin (do not power off) ... 
+Replaced  /gst/a.bin (90000 bytes)
+exit 0
+keep.bin = a.bin
+=== put: no folder
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not writing /gst/no/t.txt: there is no folder /gst/no on the SD card (--sdmkdir makes a folder)
+exit 1
+=== put: onto a folder
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not writing /gst: it is a folder on the SD card
+exit 1
+=== put: into a file
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not writing /gst/a.bin/t.txt: /gst/a.bin is a file on the SD card, not a folder
+exit 1
+=== put: write back
+Bootloader vX (protocol 1) at 115200 baud
+Writing /gst/a.bin (do not power off) ... 
+Replaced  /gst/a.bin (70000 bytes)
+exit 0
+=== put: same data, not written
+Bootloader vX (protocol 1) at 115200 baud
+Unchanged /gst/t.txt (20 bytes)
+Unchanged /gst/a.bin (70000 bytes)
+exit 0
+=== put: replace, leaving no temporary file
+Bootloader vX (protocol 1) at 115200 baud
+Writing /gst/x.tmp (do not power off) ... 
+Created   /gst/x.tmp (20 bytes)
+Renamed   /gst/x.tmp -> /gst/GANTRY.TMP
+Writing /gst/T.TXT (do not power off) ... 
+Replaced  /gst/T.TXT (20 bytes)
+  YYYY-MM-DD hh:mm:ss  -a---       70000  a.bin
+  YYYY-MM-DD hh:mm:ss  -a---          20  t.txt
+Listed    /gst/ (2 entries)
+Writing /gst/t.txt (do not power off) ... 
+Replaced  /gst/t.txt (20 bytes)
+exit 0
+### ls
+=== list
+Bootloader vX (protocol 1) at 115200 baud
+  YYYY-MM-DD hh:mm:ss  -a---       70000  a.bin
+  YYYY-MM-DD hh:mm:ss  -a---          20  t.txt
+Listed    /gst/ (2 entries)
+exit 0
+### get
+=== get
+Bootloader vX (protocol 1) at 115200 baud
+Reading /gst/a.bin ... 
+Read      /gst/a.bin (70000 bytes)
+Reading /gst/t.txt ... 
+Read      /gst/t.txt (20 bytes)
+exit 0
+got.bin = a.bin
+t.txt = t0.txt
+=== get: missing
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card read: no such file or folder: /gst/zz.bin
+exit 1
+=== get: show
+Bootloader vX (protocol 1) at 115200 baud
+Reading /gst/t.txt ... 
+Read      /gst/t.txt (20 bytes)
+gantry sd test text
+exit 0
+=== get: show a folder
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Cannot show /gst: it is a folder (--sdls lists it)
+exit 1
+=== get: show the root
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Cannot show /: it is a folder (--sdls lists it)
+exit 1
+### tree
+=== tree: put
+gantry: Warning: skipping tree/zero.txt (empty files cannot be written)
+Bootloader vX (protocol 1) at 115200 baud
+Created   /gst/tree/
+Created   /gst/tree/none/
+Created   /gst/tree/sub/
+Writing /gst/tree/sub/a.bin (do not power off) ... 
+Created   /gst/tree/sub/a.bin (70000 bytes)
+Created   /gst/tree/sub/deep/
+Writing /gst/tree/sub/deep/d.txt (do not power off) ... 
+Created   /gst/tree/sub/deep/d.txt (10 bytes)
+Writing /gst/tree/t.txt (do not power off) ... 
+Created   /gst/tree/t.txt (20 bytes)
+exit 0
+=== tree: put again
+Bootloader vX (protocol 1) at 115200 baud
+Unchanged /gst/tree/sub/a.bin (70000 bytes)
+Unchanged /gst/tree/sub/deep/d.txt (10 bytes)
+exit 0
+=== tree: put onto a file
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not writing tree/sub: /gst/t.txt is a file on the SD card, not a folder
+exit 1
+=== tree: get
+Bootloader vX (protocol 1) at 115200 baud
+Reading /gst/tree/sub/a.bin ... 
+Read      /gst/tree/sub/a.bin (70000 bytes)
+Reading /gst/tree/sub/deep/d.txt ... 
+Read      /gst/tree/sub/deep/d.txt (10 bytes)
+Reading /gst/tree/t.txt ... 
+Read      /gst/tree/t.txt (20 bytes)
+exit 0
+Only in tree: zero.txt
+=== tree: sync
+gantry: Warning: skipping tree/zero.txt (empty files cannot be written)
+Bootloader vX (protocol 1) at 115200 baud
+Writing /gst/tree/zero.txt (do not power off) ... 
+Created   /gst/tree/zero.txt (20 bytes)
+Writing /gst/tree/new.txt (do not power off) ... 
+Created   /gst/tree/new.txt (9 bytes)
+Unchanged /gst/tree/sub/a.bin (70000 bytes)
+Deleted   /gst/tree/sub/deep/d.txt
+Deleted   /gst/tree/sub/deep/
+Deleted   /gst/tree/t.txt
+exit 0
+=== tree: sync again
+gantry: Warning: skipping tree/zero.txt (empty files cannot be written)
+Bootloader vX (protocol 1) at 115200 baud
+Unchanged /gst/tree/new.txt (9 bytes)
+Unchanged /gst/tree/sub/a.bin (70000 bytes)
+  YYYY-MM-DD hh:mm:ss  d----       <DIR>  none/
+  YYYY-MM-DD hh:mm:ss  d----       <DIR>  sub/
+  YYYY-MM-DD hh:mm:ss  -a---          20  zero.txt
+  YYYY-MM-DD hh:mm:ss  -a---           9  new.txt
+Listed    /gst/tree/ (4 entries)
+exit 0
+=== tree: sync with an empty folder, delete
+Bootloader vX (protocol 1) at 115200 baud
+Deleted   /gst/tree/none/
+Deleted   /gst/tree/sub/a.bin
+Deleted   /gst/tree/sub/
+Deleted   /gst/tree/zero.txt
+Deleted   /gst/tree/new.txt
+Listed    /gst/tree/ (0 entries)
+Deleted   /gst/tree/
+exit 0
+### verbose
+=== put, get with --verbose
+Bootloader vX (protocol 1) at 115200 baud
+Back to 115200 baud by a break
+Command R: restart
+Command V: turn on verbose log
+Command B: switch to 1500000 baud
+Command V: turn on verbose log
+Command C: compare /gst/v.txt
+Command P: prepare to write /gst/v.txt
+Command Z: receive 46 bytes of /gst/v.txt
+Received  /gst/v.txt (20 bytes) to 0x1000000-0x1000013 in N.NN s at 1500000 baud (drawing step <= N us)
+Writing /gst/v.txt (do not power off) ... 
+Command W: write /gst/v.txt
+Created   /gst/v.txt (20 bytes) CRC-32 0xFE17A4C7
+Command V: turn on verbose log
+Command C: compare /gst/v.txt
+Unchanged /gst/v.txt (20 bytes) CRC-32 0xFE17A4C7
+Command T: get status of /gst/v.txt
+Found     /gst/v.txt (20 bytes)
+Reading /gst/v.txt ... 
+Command G: read /gst/v.txt
+Read      /gst/v.txt (20 bytes) CRC-32 0xFE17A4C7
+Command D: delete /gst/v.txt
+Deleted   /gst/v.txt
+exit 0
+### mv
+=== rename
+Bootloader vX (protocol 1) at 115200 baud
+Renamed   /gst/t.txt -> /gst/u.txt
+exit 0
+=== rename: exists
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card rename: already exists: /gst/a.bin
+exit 1
+=== rename: boot file
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not moving /config.txt: the Pi may need it to start (--force moves it anyway)
+exit 1
+=== rename: boot file with a separator
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not moving /kernel9.img: the Pi may need it to start (--force moves it anyway)
+exit 1
+=== rename: back
+Bootloader vX (protocol 1) at 115200 baud
+Renamed   /gst/u.txt -> /gst/t.txt
+exit 0
+### mkdir
+=== mkdir: exists
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card make folder: already exists: /gst
+exit 1
+=== folder: make, rename, delete
+Bootloader vX (protocol 1) at 115200 baud
+Created   /gst/d/
+Renamed   /gst/d/ -> /gst/e/
+Deleted   /gst/e/
+exit 0
+### del
+=== delete: boot file
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not deleting /cmdline.txt: the Pi may need it to start (--force deletes it anyway)
+exit 1
+=== delete: boot file with a separator
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not deleting /kernel9.img: the Pi may need it to start (--force deletes it anyway)
+exit 1
+=== delete: short name of a boot file
+Bootloader vX (protocol 1) at 115200 baud
+gantry: Not deleting /KERNEL~9.IMG: the Pi may need it to start (--force deletes it anyway)
+exit 1
+=== delete: folder not empty
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card delete: refused (folder not empty, read-only, or no room): /gst
+exit 1
+### screenshot
+=== screenshot
+Bootloader vX (protocol 1) at 115200 baud
+Reading the screen ... 
+Saved the screen (WxH, N bytes sent) to s.png in N.NN s
+exit 0
+ 89 50 4e 47 0d 0a 1a 0a
+### base
+=== delete
+Bootloader vX (protocol 1) at 115200 baud
+Deleted   /gst/a.bin
+Deleted   /gst/t.txt
+Deleted   /gst/
+exit 0
+### del
+=== delete: missing
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card delete: no such file or folder: /gst
+exit 1
+### fast
+=== get: long path
+Bootloader vX (protocol 1) at 115200 baud
+gantry: SD card read: no such file or folder: /gst/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/zz.bin
+exit 1
+=== send at 1500000 after a long status line
+exit 0
+data ok
