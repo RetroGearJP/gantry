@@ -12,7 +12,7 @@ gantry PORT [SDOPERATION...] [KERNEL] [OPTION...]
 
 After a kernel has started, the bootloader is no longer running. To send the next kernel (or a corrected version of the same one) or to work with the SD card, reset the Pi so that the bootloader starts again from the SD card.
 
-- **With `--reset`:** gantry first turns on DTR of the adapter for 100 ms, which resets the Pi. Connect DTR to the RUN pin of the Pi through a diode (see [Wiring](wiring.md)). This works whatever the Pi is running. If the bootloader is already waiting, it just starts again, and this does no harm.
+- **With `--reset`:** gantry first turns on the adapter's DTR for 100 ms, which resets the Pi. Connect DTR to the RUN pin of the Pi through a diode (see [Wiring](wiring.md)). This works whatever the Pi is running. If the bootloader is already waiting, it just starts again, and this does no harm.
 - **By hand:** without this wire, turn the power of the Pi off and on (or press the switch on the RUN pin, if you added one), and then start gantry.
 
 gantry waits up to 15 seconds for the bootloader, including the time set with `loaderdelay` in `cmdline.txt`.
@@ -29,7 +29,7 @@ On Windows, for example `COM7` or `COM12`. On Linux, for example `/dev/ttyUSB0`.
 
 ### KERNEL
 
-- **A name that ends in `.img`** is a binary kernel. gantry sends it to the address where the firmware would load a kernel with that name. Only these seven names are allowed. You can send the `kernel*.img` made by the Circle build as it is, unless you build with `GZIP_KERNEL = 1`. gantry stops with an error if the image is compressed with gzip, because the bootloader cannot decompress it. In that case, send a hex file instead (`make kernel8.hex`, for example).
+- **A name that ends in `.img`** is a binary kernel. gantry sends it to the address where the firmware would load a kernel with that name. Only the seven names in the table below are allowed. You can send the `kernel*.img` made by the Circle build as it is, unless you build with `GZIP_KERNEL = 1`. gantry stops with an error if the image is compressed with gzip, because the bootloader cannot decompress it. In that case, send a hex file instead (`make kernel8.hex`, for example).
 
   | Name | Address |
   |---|---|
@@ -48,7 +48,7 @@ Without a kernel and without SD card operations, `gantry PORT --reset` only rese
 
 The speed for transfers (kernels and SD card operations). The default is the same as `--bootbaud`. If it is different, gantry changes the speed before it sends anything. If the change fails, gantry shows a warning and goes on at the `--bootbaud` speed.
 
-- **Upper limit:** 3000000 with `kernel8.img` and `kernel8-rpi4.img`. With the other images, 1500000 while the HDMI screen is shown.
+- **Upper limit:** 3000000 with the bootloader images `kernel8.img` and `kernel8-rpi4.img`. With the other bootloader images, 1500000 while the HDMI screen is shown.
 - **Lower limit:** use more than 1.25 times the `--bootbaud` speed (more than 144000 for 115200). gantry accepts a lower speed, even one below `--bootbaud`, but shows a warning. After SD card operations, or if gantry is stopped in the middle, the next gantry cannot bring the bootloader back to the `--bootbaud` speed. It then needs `--reset` or a reset by hand. This does not matter after a kernel has started.
 
 ### --bootbaud:BAUD
@@ -122,9 +122,9 @@ These operations read and write files on the first FAT partition (FAT12, FAT16 o
 
 ### Paths on the SD card
 
-- They can have up to 255 ASCII characters, without `:`. Upper and lower case are the same.
+- Paths can have up to 255 ASCII characters, without `:`. Upper and lower case are the same.
 - The `/` at the start can be left out, and `\` works like `/`.
-- **In the shell of MSYS2 or Git Bash, leave out the `/` at the start.** The shell changes a path that starts with `/` to a Windows path (`/kernel8.img` to `C:/msys64/kernel8.img`, for example). If you need the root folder (`--sdget:/=card-backup`), run `export MSYS_NO_PATHCONV=1` first. Then write paths on the PC as `C:/…` and not as `/c/…`. Always use `/` in paths on the PC too, because the shell removes `\`. The Command Prompt and PowerShell do not have this problem.
+- **In the MSYS2 shell or Git Bash, leave out the `/` at the start.** The shell changes a path that starts with `/` to a Windows path (`/kernel8.img` to `C:/msys64/kernel8.img`, for example). If you need the root folder (`--sdget:/=card-backup`), run `export MSYS_NO_PATHCONV=1` first. Then write paths on the PC as `C:/…` and not as `/c/…`. Always use `/` in paths on the PC too, because the shell removes `\`. The Command Prompt and PowerShell do not have this problem.
 - A name that ends with `.` or a space cannot be written, deleted or renamed.
 - The name `GANTRY.TMP` cannot be written, because the bootloader uses it when it replaces a file.
 
@@ -163,7 +163,7 @@ Copies LOCAL from the PC to REMOTE on the SD card. The last `=` separates LOCAL 
 - **Spaces:** if a path contains spaces, put the whole option in quotes, for example `"--sdput:C:\my files\a.png=a.png"`.
 - **The same file is already there:** if the size and the CRC-32 are the same, nothing is sent or written. gantry shows `Unchanged <REMOTE> (<size> bytes)`.
 - **A new file:** the folder must exist. Create it with `--sdmkdir` if needed.
-- **Replacing a file:** the bootloader writes the new data to `GANTRY.TMP` in the same folder and reads it back. Only if it is correct, it deletes the old file and gives `GANTRY.TMP` its name. The card therefore needs free space for the whole new file. If the power fails before the last step, the old file is normally still there. If it fails during the last step, which is very short, only `GANTRY.TMP` may be left (see [The Pi no longer starts](troubleshooting.md#the-pi-no-longer-starts-after-you-changed-files-on-the-sd-card)).
+- **Replacing a file:** the bootloader writes the new data to `GANTRY.TMP` in the same folder and reads it back. It deletes the old file and gives `GANTRY.TMP` its name only if the data is correct. The card therefore needs free space for the whole new file. If the power fails before the last step, the old file is normally still there. If it fails during the last step, which is very short, only `GANTRY.TMP` may be left (see [The Pi no longer starts](troubleshooting.md#the-pi-no-longer-starts-after-you-changed-files-on-the-sd-card)).
 
 **The bootloader.** If REMOTE is a `kernel*.img` in the root folder, LOCAL must be the Gantry bootloader image for that name (see [Boot files and --force](#boot-files-and---force)).
 
@@ -243,6 +243,8 @@ gantry.exe COM7 --reset --sdput:C:\gantry-new\kernel8.img=kernel8.img
 gantry.exe COM7 --reset
 ```
 
+This replaces only the image for a Pi 3. If you also use the card in other models, replace their images at the same time. For a Pi 4, for example, add `--sdput:C:\gantry-new\kernel8-rpi4.img=kernel8-rpi4.img` to the first command.
+
 From now on, use the new gantry. If you no longer have the old one, put the SD card in your PC and copy the new image to it.
 
 ### Starting an application without a PC
@@ -253,19 +255,19 @@ First, copy `cmdline.txt` to the PC. If gantry says `no such file or folder`, th
 gantry.exe COM7 --reset --sdget:cmdline.txt
 ```
 
-Add `loaderapp=/app.img` to the line in this file (see [loaderapp](bootloader.md#loaderapp)). Then write it and the application to the card:
+Add `loaderapp=/app.img` to the line in this file (see [loaderapp](bootloader.md#loaderapp)). Then copy the file to the folder of your application, and run this there to write both to the card. Do not run it in the folder with the bootloader images, because its `kernel8.img` is the bootloader:
 
 ```
 gantry.exe COM7 --reset --xferbaud:921600 --sdput:cmdline.txt=cmdline.txt --sdput:kernel8.img=app.img
 ```
 
-To try it, reset the Pi. The application starts after 2 seconds, because `--reset` alone does not connect to the bootloader:
+To try it, reset the Pi. The application starts after 2 seconds (plus the `loaderdelay` time, if you set one), because `--reset` alone does not connect to the bootloader:
 
 ```
 gantry.exe COM7 --reset
 ```
 
-For a 32-bit application on a 64-bit bootloader, use `/app/kernel7.img` instead of `/app.img`, and create the folder with `--sdmkdir:app`.
+For a 32-bit application on a 64-bit bootloader, create the folder with `--sdmkdir:app`, use `/app/kernel7.img` instead of `/app.img`, and write your 32-bit `kernel7.img` instead of `kernel8.img` (`--sdput:kernel7.img=app/kernel7.img`).
 
 You can still send kernels from the PC (see [Returning to the bootloader](#returning-to-the-bootloader)).
 

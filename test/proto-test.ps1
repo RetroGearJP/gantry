@@ -1,4 +1,4 @@
-# proto-test.ps1 - error-case tests of the Gantry bootloader protocol (version 11), straight over the serial port
+# proto-test.ps1 - error-case tests of the Gantry bootloader protocol (version 1), straight over the serial port
 # (Windows PowerShell 5.1; see test/README.md). The bootloader must be waiting at the boot baud
 # (BOOTBAUD_DEFAULT in config.mk, 115200 by default).
 #

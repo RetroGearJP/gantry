@@ -1,12 +1,12 @@
 # The Gantry bootloader
 
-This document describes the part of Gantry that runs on the Raspberry Pi: its settings, which kernels it can start, and what the screen shows. For the models and how to set up the SD card, see [README.md](../README.md#supported-hardware). If something does not work, see [troubleshooting.md](troubleshooting.md).
+This document describes the part of Gantry that runs on the Raspberry Pi: its settings, which kernels it can start, and what the screen shows. For the models, see [Supported hardware](../README.md#supported-hardware). To set up the SD card, see [Prepare the SD card](../README.md#3-prepare-the-sd-card). If something does not work, see [troubleshooting.md](troubleshooting.md).
 
 ## Notes on the SD card
 
 [Prepare the SD card](../README.md#3-prepare-the-sd-card) in README.md lists all the files that you need. Some details:
 
-- **Pi 4:** use `kernel8-rpi4.img` for 32-bit kernels too. There is no 32-bit bootloader image (`kernel7l.img`). If your Circle application uses the FIQ, also copy `armstub8-rpi4.bin` and add `armstub=armstub8-rpi4.bin` under `[pi4]` in `config.txt` (see `boot/README` of Circle). 32-bit applications need this file too, not `armstub7-rpi4.bin`.
+- **Pi 4:** use `kernel8-rpi4.img` for 32-bit kernels too. There is no 32-bit bootloader image (`kernel7l.img`). If your Circle application uses the FIQ, also copy `armstub8-rpi4.bin` and add `armstub=armstub8-rpi4.bin` under `[pi4]` in `config.txt` (see Circle's `boot/README`). 32-bit applications need this file too, not `armstub7-rpi4.bin`.
 - **Pi 2 v1.2, 3 and Zero 2:** the 32-bit image `kernel7.img` also works, without `arm_64bit=1`, but it cannot start 64-bit kernels.
 
 ## Settings in cmdline.txt
@@ -23,9 +23,9 @@ A reset makes the monitor lose its picture for a while (about 3 seconds on the m
 
 `loaderapp=<path>` starts an application from the SD card, for example `loaderapp=/app.img`. After a reset (and after `loaderdelay`, if set), the bootloader waits 2 seconds for gantry. If gantry does not connect, it loads the file and starts it. Your application then starts by itself when the Pi gets power, without a PC, while the bootloader stays on the card.
 
-If gantry connects in time, the application does not start, and the bootloader waits for commands as usual. For how to do this, see [Returning to the bootloader](controller.md#returning-to-the-bootloader). The application starts only once after a reset, and never after gantry has connected or after an error.
+If gantry connects in time, the application does not start, and the bootloader waits for commands as usual. For how to connect in time, see [Returning to the bootloader](controller.md#returning-to-the-bootloader). The application starts only once after a reset, and never after gantry has connected or after an error.
 
-- **Path:** start it with `/`. It must not contain spaces or characters outside 0x21 to 0x7E.
+- **Path:** it must start with `/`, and it must not contain spaces or characters outside 0x21 to 0x7E.
 - **File format:** a `kernel*.img` that is not compressed.
 - **32-bit or 64-bit:** the file name decides, without its folder and extension. Upper and lower case are the same.
 
@@ -37,16 +37,16 @@ If gantry connects in time, the application does not start, and the bootloader w
 
   You can keep the name that the Circle build gives the file, if you put it in a folder (`loaderapp=/app/kernel7.img`, for example). Do not use such a name in the root folder, because the firmware may start the file instead of the bootloader.
 - **Which images can start it:** the same rules as for a kernel sent by gantry (see [32-bit and 64-bit kernels](#32-bit-and-64-bit-kernels)).
-- **Maximum size:** the same as for a kernel in one piece (see [Memory map](#memory-map)).
+- **Maximum size:** the same as for a kernel that is loaded in one piece (see [Memory map](#memory-map)).
 
 If the bootloader cannot start the application (no such file, file too large and so on), it shows the reason in the log and waits for gantry. It also sends the reason to the next gantry that connects, so you can find it without a monitor.
 
 ## Kernels it can start
 
-- **Format:** Intel HEX, or a `kernel*.img` that is not compressed (see [KERNEL](controller.md#kernel)). Link the kernel at the address where the firmware would load it: 0x80000 for 64-bit, 0x8000 for 32-bit.
+- **Format:** Intel HEX, or a `kernel*.img` that is not compressed (see [KERNEL](controller.md#kernel)). Normally, link the kernel at the address where the firmware would load it: 0x80000 for 64-bit, 0x8000 for 32-bit. For a larger kernel, see [Memory map](#memory-map).
 - **Start address:** the one in the start address record (type 03 or 05), if there is one. Otherwise 0x80000, or 0x8000 if the data starts below 0x80000 or the bootloader image is 32-bit.
 - **State at the start:** x0 to x3 (or r0 to r3) are passed on as they came from the firmware. A 64-bit kernel starts at the exception level that the firmware set (normally EL2). The MMU and the data cache are off, and the instruction cache is as the firmware left it. The UART is set back to the start speed.
-- **DTB:** the bootloader does not handle the DTB. If the SD card has the `.dtb` file of the model, the kernel receives the address where the firmware put the DTB in x0 (r2 for 32-bit, and also at address 0xF8 for 64-bit). The bootloader does not protect the DTB, but a normal kernel does not reach that far.
+- **DTB:** the bootloader does not handle the DTB. If the SD card has the `.dtb` file for the model, the kernel receives the address where the firmware put the DTB in x0 (r2 for 32-bit, and also at address 0xF8 for 64-bit). The bootloader does not protect the DTB, but a normal kernel does not reach that far.
 
 ### Memory map
 
@@ -60,7 +60,7 @@ These addresses can be written (physical addresses as seen from the ARM):
 
 These cannot be written: the area below the lower limit (used by the firmware), the bootloader (0x00800000 to 0x0081FFFF) and the stack (0x07FF0000 to 0x07FFFFFF). A record for one of these is rejected with `address 0x<address> not writable`. Addresses above 4 GB cannot be written either, because Intel HEX addresses have 32 bits. The bootloader does not check whether an address is beyond the end of the RAM.
 
-A kernel in one piece can be up to 7.5 MB from 0x80000 (64-bit), or 8160 KB from 0x8000 (32-bit). For a larger kernel, link it at 0x820000 or higher (up to about 120 MB), or at 0x8000000 or higher (up to the end of the RAM). Send it as an Intel HEX file with a start address record, because gantry always sends an `.img` to 0x80000 or 0x8000. This does not work for a 32-bit kernel on a 64-bit image, because the bootloader takes a kernel with a start address of 0x80000 or higher as 64-bit.
+A kernel that is loaded in one piece can be up to 7.5 MB from 0x80000 (64-bit), or 8160 KB from 0x8000 (32-bit). For a larger kernel, link it at 0x820000 or higher (up to about 120 MB), or at 0x8000000 or higher (up to the end of the RAM). Send it as an Intel HEX file with a start address record, because gantry always sends an `.img` to 0x80000 or 0x8000. This does not work for a 32-bit kernel on a 64-bit image, because the bootloader takes a kernel with a start address of 0x80000 or higher as 64-bit.
 
 On a model with 256 MB of RAM, the bootloader does not work if `gpu_mem` is larger than 128 MB, because its stack is then outside the RAM.
 
@@ -91,7 +91,7 @@ The resolution is that of the monitor, up to 1920x1080. Nothing is shown if the 
 | 0 | Title line | A blue bar with the name, the version, the image name, and 32-bit or 64-bit. The current speed is at the right end, with the RX and TX lamps to its left |
 | 1 | Board line | Model, revision number, SoC, RAM, GPU memory, date of the firmware |
 | 2 | Health line | ARM clock, maximum ARM clock, SoC temperature, power state. The temperature and the power state are updated every second |
-| 3 | Settings line | UART clock, start speed (`boot <speed> baud`; `--bootbaud` of gantry must match it), screen size, `loaderdelay` |
+| 3 | Settings line | UART clock, start speed (`boot <speed> baud`; gantry's `--bootbaud` must match it), screen size, `loaderdelay` |
 | 5 | Status line | What the bootloader is doing now |
 | 6 | Progress bar | Progress of a transfer or an SD card operation, with the percentage at the left end (` 54%`, for example) |
 | 8 and below | Log | One entry for each event. A long entry continues on the next row. After the last row, the log starts again at row 8 |

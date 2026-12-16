@@ -2,7 +2,7 @@
 
 **Sending a kernel takes about the same time. What you save is the work around it.** You no longer have to take out the SD card to change a file on it, or rebuild the bootloader each time you want a different speed. With one extra wire, you do not have to reset the Pi by hand either. This wire is optional: without it, you use Gantry in the same way as flashy.
 
-In this document, "flashy" means the bootloader in `tools/bootloader` of Circle together with the PC tools `tools/cflashy` and `tools/flashy`. Where only the Node.js tool in `tools/flashy` is meant, it is called `flashy.js`.
+In this document, "flashy" means the bootloader in Circle's `tools/bootloader` together with the PC tools `tools/cflashy` and `tools/flashy`. Where only the Node.js tool in `tools/flashy` is meant, it is called `flashy.js`.
 
 [Flashy version 2 and later](https://github.com/toptensoftware/flashy) is a separate project and is not compared here. It shares some features with Gantry, such as changing the speed without a rebuild, sending `.img` files and (version 3) working with the SD card.
 
@@ -12,7 +12,7 @@ Stay with flashy if you:
 
 - use macOS or Linux (Gantry is tested only on Windows)
 - use a model other than the Pi 3 and 4 (Gantry is untested there)
-- want to use `make flash` without changing any files of Circle
+- want to use `make flash` without changing any of Circle's files
 
 ## What gets better
 
@@ -52,11 +52,11 @@ The last column includes about 1.4 seconds for the reset. If you set [loaderdela
 | With flashy | With Gantry |
 |---|---|
 | `--flashbaud` | Use `--xferbaud` |
-| `--reboot` (sends a signal, and the application restarts itself) | Not needed with `--reset`, which works whatever is running. Without the wire for it, you can still send the signal with `tools/reboottool.py` of Circle before you run gantry |
+| `--reboot` (sends a signal, and the application restarts itself) | Not needed with `--reset`, which works whatever is running. Without the wire for it, you can still send the signal with Circle's `tools/reboottool.py` before you run gantry |
 | `--rebootdelay` | Not needed |
 | `--monitor` | Shows the output of the kernel after the start, as in `flashy.js` (in cflashy, it ends when the kernel starts). It also shows the time of each line |
 | `--userbaud` | Not needed for 115200. For another speed, see "Speed" in [Seeing the output of the kernel](controller.md#seeing-the-output-of-the-kernel) |
-| `make monitor` (PuTTY) | Do not use it while DTR or RTS is connected for `--reset`, because PuTTY then holds the Pi in reset. Use `--monitor` of gantry |
+| `make monitor` (PuTTY) | Do not use it while DTR or RTS is connected for `--reset`, because PuTTY then holds the Pi in reset. Use gantry's `--monitor` |
 | `--godelay`, `--nogo`, `--go` (start the kernel later or separately) | Not available. The kernel always starts right after the transfer |
 | `--packetsize`, `--hc06` (for the Bluetooth adapters HC-05 and HC-06) | Not available. Bluetooth adapters are untested |
 | `make flash` | Works after two small changes (see [Using make flash of Circle](controller.md#using-make-flash-of-circle)) |
@@ -65,16 +65,16 @@ The last column includes about 1.4 seconds for the reset. If you set [loaderdela
 ## How to switch
 
 1. Download or build Gantry (see [Get Gantry](../README.md#2-get-gantry)).
-2. On the SD card, replace the Circle bootloader with the Gantry image for your model (see [Supported hardware](../README.md#supported-hardware)). On a Pi 2 v1.2, 3, 4, 5 or Zero 2, `config.txt` must select 64-bit mode. If yours already does, leave it as it is. Otherwise, the easiest way is to copy `boot/config64.txt` of Circle to the card as `config.txt`. If your application uses the FIQ on a Pi 4, also copy `armstub8-rpi4.bin`.
+2. Copy the files on your SD card to your PC, so that you can go back to flashy. Then replace the Circle bootloader on the card with the Gantry image for your model (see [Supported hardware](../README.md#supported-hardware)). On a Pi 2 v1.2, 3, 4, 5 or Zero 2, `config.txt` must select 64-bit mode. If yours already does, leave it as it is. Otherwise, the easiest way is to copy Circle's `boot/config64.txt` to the card as `config.txt`. If your application uses the FIQ on a Pi 4, also copy `armstub8-rpi4.bin`.
 
-   **Keep the old files.** To go back to flashy, put them back, and undo any changes you made for `make flash`. If you have added the wire for `--reset`, disconnect it then, because cflashy may hold the Pi in reset.
+   To go back to flashy, put the old files back, and undo any changes you made for `make flash`. If you have added the wire for `--reset`, disconnect it then, because cflashy may hold the Pi in reset.
 3. Keep the wiring as it is. To use `--reset`, add [one wire and a diode](wiring.md).
-4. Send a kernel:
+4. Send a kernel. Run this in the folder of your kernel, not in the folder with the bootloader images, which have the same names (for a Pi 4, write `kernel8-rpi4.img`):
 
    ```
    gantry.exe COM7 kernel8.img --reset --xferbaud:921600
    ```
 
-   This does the same as `cflashy COM7 kernel8.hex --flashbaud:921600`.
+   Except for the reset, this does the same as `cflashy COM7 kernel8.hex --flashbaud:921600`.
 
    Without the wire, leave out `--reset` and reset the Pi by hand before you send. Keep the name that the Circle build gave the image, because gantry takes the load address from it.

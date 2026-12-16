@@ -7,6 +7,7 @@
 # Commit everything and put an annotated tag such as v1.0.0 on the commit first. The zip file is
 # build/gantry-<tag>.zip. It contains:
 #   kernel*.img, gantry.exe            the 5 bootloader images and gantry
+#   make-sdcard.bat                    collects the files for the SD card (from tools/)
 #   test/gantry-test-*.hex             the test application
 #   LICENSE, THIRD-PARTY-NOTICES.txt   must go with the files above
 #   SHA256SUMS                         the SHA-256 of each file (check with "sha256sum -c SHA256SUMS")
@@ -78,9 +79,10 @@ OTHER_DLLS=$(grep -viE '^(kernel32|api-ms-win-crt-[a-z0-9-]+)\.dll$' <<< "$DLLS"
 
 mkdir -p "$PACKAGE/test"
 cp "${BUILT[@]/#/$SOURCE/build/}" "$SOURCE/LICENSE" "$SOURCE/THIRD-PARTY-NOTICES.txt" "$PACKAGE"
+cp "$SOURCE/tools/make-sdcard.bat" "$PACKAGE"
 cp "${TEST_APPS[@]/#/$SOURCE/test/}" "$PACKAGE/test"
 
-FILES=("${BUILT[@]}" "${TEST_APPS[@]/#/test/}" LICENSE THIRD-PARTY-NOTICES.txt)
+FILES=("${BUILT[@]}" make-sdcard.bat "${TEST_APPS[@]/#/test/}" LICENSE THIRD-PARTY-NOTICES.txt)
 ZIP=gantry-$TAG.zip
 (
 	cd "$PACKAGE"

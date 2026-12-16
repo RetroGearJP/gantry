@@ -29,13 +29,13 @@ make test-app
 
 This needs the `aarch64-none-elf-` and `arm-none-eabi-` GCC toolchains, and makes the four hex files. The intermediate files are in `build/test-app/`.
 
-The speed of the output is `BOOTBAUD_DEFAULT` in `config.mk` (115200 as supplied). If you change it, build the hex files, the bootloader and gantry again.
+The speed of the output is `BOOTBAUD_DEFAULT` in `config.mk` (115200 as supplied). If you change it, build the hex files, the bootloader and gantry again, and replace the bootloader on the SD card (see [Changing the start speed](../docs/building.md#changing-the-start-speed)).
 
 ## Before you run the tests
 
 - Run all the scripts in the top folder of the repository. On Windows, run the `.sh` scripts in the UCRT64 shell of MSYS2.
-- The tests that use a Pi need a Pi 3 B with the same version of the Gantry bootloader (`kernel8.img`) on its SD card, and an adapter that can reset the Pi with DTR (they use `--reset`).
-- For a Pi 4, set the environment variable `TEST_HEX=test/gantry-test-rpi4-64.hex` for `run-test.sh` and `run-sd-test.sh`.
+- The tests that use a Pi need a Pi 3 B or a Pi 4 B with the same version of the Gantry bootloader on its SD card, and an adapter that can reset the Pi with DTR (they use `--reset`).
+- For a Pi 4, set the environment variable `TEST_HEX` for `run-all.sh`, `run-test.sh` and `run-sd-test.sh`, for example `TEST_HEX=test/gantry-test-rpi4-64.hex ./test/run-all.sh COM7`.
 
 ## Test scripts
 
@@ -83,7 +83,9 @@ Resets the Pi, sends the test application and checks its output.
 ./test/run-sd-test.sh PORT [SPEED]
 ```
 
-Tests the SD card operations, and compares the output with `test/sd-expected.txt`. It creates `/gst` in the root folder of the SD card and deletes it at the end. The files that the Pi needs to start do not change, because the test only checks that gantry refuses to change them.
+Tests the SD card operations, and compares the output with `test/sd-expected.txt`. It creates `/gst` in the root folder of the SD card and deletes it at the end. If the card already has a folder `/gst`, the test deletes files in it.
+
+The test also tries to delete `cmdline.txt` and to move `config.txt`, to check that gantry refuses. If a change of yours has broken this check, the Pi may no longer start. Use a card for testing, or back up the card first.
 
 ### proto-test.ps1
 
